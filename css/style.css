@@ -1,0 +1,1675 @@
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink-light: #fff0f5;
+    --pink-soft: #ffd6e5;
+    --pink-main: #e88aaa;
+    --pink-dark: #c75c82;
+    --text: #754456;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--pink-light);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* =========================
+   OPENING PAGE
+========================= */
+
+.opening-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background:
+        radial-gradient(circle at 15% 20%, #ffe0eb 0, transparent 30%),
+        radial-gradient(circle at 85% 80%, #f9d4e3 0, transparent 30%),
+        linear-gradient(135deg, #fff5f8, #ffe9f0);
+    position: relative;
+    overflow: hidden;
+}
+
+.content {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.top-decoration {
+    color: var(--pink-main);
+    font-size: 25px;
+    letter-spacing: 12px;
+    margin-bottom: 22px;
+}
+
+.small-text {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--pink-dark);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(43px, 8vw, 70px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #b9587c;
+}
+
+h1 span {
+    display: block;
+    color: #e58aaa;
+}
+
+.subtitle {
+    max-width: 430px;
+    margin: 20px auto 0;
+    color: #936579;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* =========================
+   GIFT ENVELOPE
+========================= */
+
+.gift-area {
+    position: relative;
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0 5px;
+}
+
+.envelope {
+    position: relative;
+    width: 210px;
+    height: 135px;
+    cursor: pointer;
+    filter: drop-shadow(0 12px 12px #d78ba34a);
+    animation: floating 3s ease-in-out infinite;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #e9a2ba;
+    border-radius: 8px;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #f4b8cc;
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 8px;
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #f8c8d8;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    z-index: 4;
+}
+
+.letter {
+    position: absolute;
+    background: #fffafc;
+    width: 180px;
+    height: 115px;
+    left: 15px;
+    bottom: 5px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 23px;
+    color: #c75c82;
+    z-index: 2;
+    transition: transform 0.8s ease;
+}
+
+.envelope-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 25px;
+    z-index: 5;
+}
+
+/* Envelope animation */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .letter {
+    transform: translateY(-75px);
+    z-index: 5;
+}
+
+/* =========================
+   SPARKLES
+========================= */
+
+.sparkle {
+    position: absolute;
+    color: #e28baa;
+    font-size: 25px;
+    animation: twinkle 2s infinite alternate;
+}
+
+.sparkle-one {
+    top: 35px;
+    left: 25%;
+}
+
+.sparkle-two {
+    top: 65px;
+    right: 23%;
+    animation-delay: 0.5s;
+}
+
+.sparkle-three {
+    bottom: 20px;
+    left: 27%;
+    animation-delay: 1s;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.instruction {
+    font-size: 12px;
+    color: #a7788b;
+    margin: 10px 0 20px;
+}
+
+.open-button,
+.continue-button {
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #e991b0, #d96e96);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px #d9799b45;
+    transition: 0.3s;
+}
+
+.open-button:hover,
+.continue-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #d9799b60;
+}
+
+.footer-text {
+    margin-top: 45px;
+    color: #b58a9b;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -30px;
+    color: #e994b2;
+    opacity: 0;
+    animation: rise linear forwards;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* =========================
+   MESSAGE POPUP
+========================= */
+
+.message-overlay {
+    position: fixed;
+    inset: 0;
+    background: #75445699;
+    backdrop-filter: blur(7px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.4s;
+}
+
+.message-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.message-card {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fffafd;
+    padding: 35px 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 60px #54243b30;
+    transform: translateY(30px) scale(0.95);
+    transition: 0.4s;
+}
+
+.message-overlay.active .message-card {
+    transform: translateY(0) scale(1);
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    border: none;
+    background: none;
+    font-size: 27px;
+    color: #bd7993;
+    cursor: pointer;
+}
+
+.message-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.message-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #cf819d;
+    font-weight: 600;
+}
+
+.message-card h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 45px;
+    color: #c75c82;
+    margin: 10px 0 15px;
+}
+
+.message-text {
+    color: #80596a;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.message-text strong {
+    color: #d66e95;
+}
+
+.message-signature {
+    font-family: 'Dancing Script', cursive;
+    color: #c75c82;
+    font-size: 24px;
+    margin: 22px 0;
+}
+
+.continue-button {
+    font-size: 11px;
+    padding: 13px 22px;
+}
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #f0b5ca;
+    background: #ffffffd9;
+    color: #d36f95;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 20;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 480px) {
+
+    .opening-page {
+        padding: 30px 18px;
+    }
+
+    .small-text {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+    }
+
+    .gift-area {
+        height: 200px;
+    }
+
+    .envelope {
+        transform: scale(0.9);
+    }
+
+    .footer-text {
+        margin-top: 35px;
+    }
+
+    .message-card {
+        padding: 35px 22px;
+    }
+}
+
+/* =========================
+   BIRTHDAY WISHES PAGE
+========================= */
+
+.birthday-page {
+    display: none;
+    min-height: 100vh;
+    padding: 75px 20px 50px;
+    background:
+        radial-gradient(circle at 10% 10%, #ffe0eb, transparent 30%),
+        radial-gradient(circle at 90% 90%, #f8d4e3, transparent 30%),
+        linear-gradient(145deg, #fff7fa, #ffeaf1);
+    position: relative;
+    z-index: 2;
+    animation: birthdayAppear 1s ease;
+}
+
+.birthday-page.active {
+    display: block;
+}
+
+.birthday-content {
+    max-width: 650px;
+    margin: auto;
+    text-align: center;
+}
+
+.birthday-decoration {
+    font-size: 30px;
+    margin-bottom: 15px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.birthday-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: #c75c82;
+    margin-bottom: 15px;
+}
+
+.birthday-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(45px, 8vw, 70px);
+    color: #b9587c;
+    line-height: 1.2;
+    margin-bottom: 30px;
+}
+
+.birthday-title span {
+    display: block;
+    color: #e58aaa;
+}
+
+/* PHOTO */
+
+.birthday-photo-frame {
+    position: relative;
+    width: 230px;
+    margin: 0 auto 35px;
+    padding: 12px 12px 35px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px #bd789344;
+    transform: rotate(-3deg);
+    transition: 0.4s;
+}
+
+.birthday-photo-frame:hover {
+    transform: rotate(0deg) scale(1.04);
+}
+
+.birthday-photo {
+    width: 100%;
+    height: 245px;
+    display: block;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.photo-caption {
+    position: absolute;
+    bottom: 9px;
+    left: 0;
+    right: 0;
+    font-family: 'Dancing Script', cursive;
+    font-size: 21px;
+    color: #c75c82;
+}
+
+.photo-decoration {
+    position: absolute;
+    top: -20px;
+    right: -15px;
+    font-size: 35px;
+    color: #e58aaa;
+    z-index: 2;
+}
+
+/* MESSAGE */
+
+.birthday-message {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #ffffffb8;
+    border: 1px solid #f8d6e2;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px #d98ba31a;
+}
+
+.birthday-message h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    color: #c75c82;
+    margin-bottom: 20px;
+}
+
+.birthday-message p {
+    color: #80596a;
+    font-size: 12px;
+    line-height: 2.1;
+    margin-bottom: 18px;
+}
+
+.birthday-message .special-message {
+    color: #c75c82;
+    font-weight: 600;
+}
+
+/* SIGNATURE */
+
+.birthday-signature {
+    margin: 30px 0;
+}
+
+.birthday-signature span {
+    font-size: 12px;
+    color: #a7788b;
+}
+
+.birthday-signature h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 29px;
+    color: #c75c82;
+    margin-top: 5px;
+}
+
+/* NEXT BUTTON */
+
+.next-page-button {
+    border: none;
+    border-radius: 50px;
+    padding: 15px 28px;
+    background: linear-gradient(135deg, #e991b0, #d96e96);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px #d9799b45;
+    transition: 0.3s;
+}
+
+.next-page-button:hover {
+    transform: translateY(-4px);
+}
+
+.next-page-button span {
+    margin-left: 8px;
+}
+
+.birthday-footer {
+    font-size: 10px;
+    color: #b58a9b;
+    margin-top: 35px;
+    letter-spacing: 1px;
+}
+
+/* PAGE ANIMATION */
+
+@keyframes birthdayAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .birthday-page {
+        padding: 65px 17px 35px;
+    }
+
+    .birthday-photo-frame {
+        width: 210px;
+    }
+
+    .birthday-photo {
+        height: 225px;
+    }
+
+    .birthday-message {
+        padding: 23px 18px;
+    }
+
+    .birthday-message p {
+        font-size: 11px;
+    }
+
+    .birthday-message h3 {
+        font-size: 27px;
+    }
+
+}
+
+/* =========================
+   PAGE 3: PHOTO MEMORY GALLERY
+========================= */
+
+.gallery-page {
+    display: none;
+    min-height: 100vh;
+    padding: 75px 25px 50px;
+    background:
+        radial-gradient(circle at 10% 10%, #ffe0eb, transparent 30%),
+        radial-gradient(circle at 90% 90%, #f8d4e3, transparent 30%),
+        linear-gradient(145deg, #fff7fa, #ffeaf1);
+    position: relative;
+    z-index: 2;
+}
+
+.gallery-page.active {
+    display: block;
+    animation: birthdayAppear 0.8s ease;
+}
+
+.gallery-content {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+.gallery-decoration {
+    font-size: 30px;
+    margin-bottom: 15px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.gallery-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: #c75c82;
+    margin-bottom: 15px;
+}
+
+.gallery-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(45px, 8vw, 70px);
+    line-height: 1.2;
+    color: #b9587c;
+    margin-bottom: 15px;
+}
+
+.gallery-title span {
+    display: block;
+    color: #e58aaa;
+}
+
+.gallery-subtitle {
+    max-width: 480px;
+    margin: 0 auto 50px;
+    color: #936579;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* POLAROID GRID */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 35px 25px;
+    align-items: center;
+    justify-items: center;
+}
+
+.polaroid-card {
+    width: 100%;
+    max-width: 235px;
+    padding: 12px 12px 18px;
+    background: #fffdfd;
+    border-radius: 5px;
+    box-shadow: 0 8px 25px #bd789344;
+    transform: rotate(-2deg);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    position: relative;
+}
+
+.polaroid-card:nth-child(even) {
+    transform: rotate(2.5deg);
+}
+
+.polaroid-card:nth-child(3n) {
+    transform: rotate(-3deg);
+}
+
+.polaroid-card:hover {
+    transform: rotate(0deg) translateY(-10px) scale(1.04);
+    box-shadow: 0 18px 35px #bd789366;
+    z-index: 3;
+}
+
+.polaroid-photo {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    background: #f8dce6;
+    border-radius: 3px;
+}
+
+.polaroid-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.polaroid-card:hover .polaroid-photo img {
+    transform: scale(1.08);
+}
+
+.polaroid-caption {
+    font-family: 'Dancing Script', cursive;
+    font-size: 23px;
+    color: #c75c82;
+    margin-top: 13px;
+}
+
+.polaroid-date {
+    display: block;
+    font-size: 9px;
+    color: #b58a9b;
+    margin-top: 5px;
+    letter-spacing: 0.5px;
+}
+
+/* LOVE MESSAGE */
+
+.gallery-love-message {
+    max-width: 600px;
+    margin: 65px auto 35px;
+    padding: 25px;
+    background: #ffffffb8;
+    border: 1px solid #f8d6e2;
+    border-radius: 20px;
+}
+
+.gallery-love-message span {
+    color: #e58aaa;
+    font-size: 24px;
+}
+
+.gallery-love-message p {
+    color: #80596a;
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+    line-height: 1.7;
+    margin: 10px 0;
+}
+
+/* NAVIGATION BUTTONS */
+
+.back-page-button {
+    border: 1px solid #e991b0;
+    border-radius: 50px;
+    padding: 14px 24px;
+    background: #fffafd;
+    color: #c75c82;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 8px;
+    transition: 0.3s;
+}
+
+.back-page-button:hover {
+    background: #fce3ec;
+    transform: translateY(-3px);
+}
+
+.gallery-page .next-page-button {
+    margin: 8px;
+}
+
+.gallery-footer {
+    margin-top: 35px;
+    color: #b58a9b;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE GALLERY */
+
+@media (max-width: 850px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-page {
+        padding: 65px 15px 35px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 12px;
+    }
+
+    .polaroid-card {
+        padding: 8px 8px 13px;
+    }
+
+    .polaroid-photo {
+        height: 165px;
+    }
+
+    .polaroid-caption {
+        font-size: 19px;
+    }
+
+    .polaroid-date {
+        font-size: 8px;
+    }
+
+    .gallery-subtitle {
+        font-size: 11px;
+        margin-bottom: 35px;
+    }
+
+    .gallery-love-message {
+        padding: 20px 15px;
+        margin-top: 45px;
+    }
+
+    .gallery-love-message p {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 350px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .polaroid-card {
+        max-width: 240px;
+    }
+
+    .polaroid-photo {
+        height: 230px;
+    }
+}
+/* ============================= */
+/* PAGE 4 - LOVE LETTER */
+/* ============================= */
+
+.love-letter-page {
+    display: none;
+    min-height: 100vh;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #fff0f5, #ffe1eb, #fff7f9);
+    text-align: center;
+}
+
+.love-letter-page.active {
+    display: block;
+    animation: birthdayAppear 0.8s ease;
+}
+
+.love-letter-content {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.letter-decoration {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.letter-label {
+    color: #c46b8b;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+.letter-title {
+    color: #a94f72;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(38px, 6vw, 58px);
+    margin: 15px 0;
+}
+
+.letter-title span {
+    color: #e77fa2;
+}
+
+.letter-subtitle {
+    color: #946779;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+/* Amplop */
+
+.envelope-container {
+    width: 220px;
+    height: 155px;
+    margin: 45px auto 15px;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+.letter-envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #f7a9c1;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px rgba(164, 76, 109, 0.2);
+    transition: transform 0.5s ease;
+}
+
+.envelope-container:hover .letter-envelope {
+    transform: translateY(-8px);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #f5b2c7;
+    border-radius: 5px;
+}
+
+.envelope-paper {
+    position: absolute;
+    width: 85%;
+    height: 85%;
+    left: 7.5%;
+    top: 5%;
+    background: #fffaf5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #c46b8b;
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px;
+    transition: transform 0.8s ease;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #ed91af;
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 5px;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #f8c0d1;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    z-index: 2;
+}
+
+.envelope-heart {
+    position: absolute;
+    z-index: 3;
+    top: 57%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 28px;
+}
+
+.envelope-container.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-container.open .envelope-paper {
+    transform: translateY(-115px);
+    z-index: 4;
+}
+
+.envelope-instruction {
+    color: #b56c88;
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+/* Isi surat */
+
+.letter-paper {
+    display: none;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 40px;
+    background: #fffdf9;
+    border: 1px solid #f4d9df;
+    border-radius: 8px;
+    box-shadow: 0 12px 35px rgba(164, 76, 109, 0.12);
+    text-align: left;
+    color: #76515e;
+    line-height: 1.9;
+    animation: birthdayAppear 1s ease;
+}
+
+.letter-paper.show {
+    display: block;
+}
+
+.letter-paper-decoration {
+    text-align: center;
+    color: #e58aa8;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.letter-date {
+    color: #c18499;
+    font-size: 12px;
+    text-align: right;
+}
+
+.letter-paper h3 {
+    color: #b65e7e;
+    font-family: 'Dancing Script', cursive;
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.letter-paper p {
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.letter-signature {
+    margin-top: 30px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 21px;
+    color: #b65e7e;
+}
+
+.letter-signature span {
+    display: block;
+    font-size: 25px;
+    margin-top: 8px;
+}
+
+/* Navigasi */
+
+.letter-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.letter-navigation button {
+    border: none;
+    border-radius: 25px;
+    padding: 12px 22px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.letter-navigation button:hover {
+    transform: translateY(-3px);
+}
+
+.letter-footer {
+    color: #bd8297;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+@media (max-width: 600px) {
+    .love-letter-page {
+        padding: 40px 15px;
+    }
+
+    .letter-paper {
+        padding: 25px 20px;
+    }
+
+    .letter-paper h3 {
+        font-size: 25px;
+    }
+
+    .letter-paper p {
+        font-size: 13px;
+    }
+
+    .envelope-container {
+        width: 190px;
+        height: 135px;
+    }
+}
+
+/* =========================
+   FIX MINI GAME VISIBILITY
+========================= */
+
+/* Sembunyikan halaman Mini Game secara default */
+.game-page {
+    display: none;
+}
+
+/* Tampilkan Mini Game hanya ketika aktif */
+.game-page.active {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sembunyikan hasil kuis sebelum permainan selesai */
+.quiz-result {
+    display: none;
+}
+
+/* Tampilkan hasil setelah semua pertanyaan dijawab */
+.quiz-result.show {
+    display: block;
+}
+
+/* Sembunyikan kartu pertanyaan ketika hasil muncul */
+.quiz-card {
+    display: block;
+}
+
+/* Tampilan tombol jawaban */
+.answer-button {
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    margin: 10px 0;
+    border: 1px solid #f3b5ca;
+    border-radius: 12px;
+    background: #fff;
+    color: #874d65;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.answer-button:hover:not(:disabled) {
+    background: #ffe0eb;
+    transform: translateY(-2px);
+}
+
+.answer-button.selected {
+    background: #f8c4d7;
+    border-color: #e98eaf;
+}
+
+.answer-button:disabled {
+    cursor: not-allowed;
+}
+
+/* Tombol pertanyaan berikutnya */
+.quiz-next-button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #e98eaf;
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.quiz-next-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   MINI GAME - ROMANTIC PASTEL DESIGN
+========================================= */
+
+/* Halaman utama */
+.game-page {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 80px 20px 50px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+        135deg,
+        #fff0f5 0%,
+        #ffe4ed 50%,
+        #fff5f8 100%
+    );
+}
+
+.game-page.active {
+    display: flex;
+}
+
+/* Container konten */
+.game-content {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+/* Dekorasi atas */
+.game-decoration {
+    font-size: 28px;
+    margin-bottom: 0;
+    animation: gameFloat 3s ease-in-out infinite;
+}
+
+.game-label {
+    color: #d77c9d;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+.game-title {
+    color: #87536a;
+    font-size: clamp(27px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.game-title span {
+    color: #e58aaa;
+}
+
+.game-subtitle {
+    max-width: 580px;
+    color: #9b7182;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 10px;
+}
+
+/* Kartu pertanyaan */
+.quiz-card {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    padding: 35px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #f8d4e1;
+    border-radius: 25px;
+    box-shadow: 0 12px 40px rgba(194, 112, 143, 0.13);
+    text-align: center;
+}
+
+/* Progress pertanyaan */
+.quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #b47b91;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: #fbe5ed;
+    border-radius: 20px;
+}
+
+.progress-fill {
+    width: 20%;
+    height: 100%;
+    background: linear-gradient(90deg, #edabc3, #d9789d);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* Ikon dan pertanyaan */
+.quiz-icon {
+    font-size: 35px;
+    margin: 25px 0 12px;
+}
+
+.question-text {
+    color: #805168;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0 0 25px;
+}
+
+/* Pilihan jawaban */
+.answer-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.answer-button {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 20px;
+    box-sizing: border-box;
+    border: 1.5px solid #f1c5d5;
+    border-radius: 14px;
+    background: #fffafd;
+    color: #87536a;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.answer-button:hover:not(:disabled) {
+    background: #fff0f5;
+    border-color: #e99ab6;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(215, 124, 157, 0.12);
+}
+
+.answer-button.selected {
+    background: #fce0e9;
+    border-color: #df8eaa;
+    color: #9d5875;
+    font-weight: 600;
+}
+
+.answer-button:disabled {
+    cursor: default;
+}
+
+/* Feedback */
+.quiz-feedback {
+    min-height: 24px;
+    color: #b07890;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+/* Tombol selanjutnya */
+.quiz-next-button {
+    min-width: 200px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #e99bb7, #d9789d);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quiz-next-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(217, 120, 157, 0.3);
+}
+
+.quiz-next-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Hasil kuis */
+.quiz-result {
+    display: none;
+    width: 100%;
+    max-width: 650px;
+    padding: 45px 35px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #f8d4e1;
+    border-radius: 25px;
+    box-shadow: 0 12px 40px rgba(194, 112, 143, 0.13);
+    text-align: center;
+}
+
+.quiz-result.show {
+    display: block;
+    animation: resultAppear 0.5s ease;
+}
+
+.result-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.result-label {
+    color: #d77c9d;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.quiz-result h3 {
+    color: #87536a;
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+.result-score {
+    color: #df8eaa;
+    font-size: 65px;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.result-score small {
+    color: #b47b91;
+    font-size: 25px;
+}
+
+.result-message {
+    max-width: 470px;
+    margin: 0 auto 20px;
+    color: #9b7182;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.result-decoration {
+    color: #e99ab6;
+    font-size: 25px;
+    margin: 20px 0;
+}
+
+.play-again-button {
+    padding: 13px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #e99bb7, #d9789d);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.play-again-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(217, 120, 157, 0.3);
+}
+
+/* Navigasi bawah */
+.game-navigation {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+.back-page-button {
+    padding: 13px 25px;
+    border: 1.5px solid #e99ab6;
+    border-radius: 30px;
+    background: transparent;
+    color: #c66f90;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.back-page-button:hover {
+    background: #fce0e9;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+.game-footer {
+    color: #bd8b9e;
+    font-size: 12px;
+    font-style: italic;
+    margin: 5px 0 0;
+}
+
+/* Animasi */
+@keyframes gameFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes resultAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive tablet dan HP */
+@media (max-width: 768px) {
+
+    .game-page {
+        padding: 65px 16px 35px;
+    }
+
+    .game-content {
+        gap: 14px;
+    }
+
+    .game-title {
+        font-size: 29px;
+    }
+
+    .game-subtitle {
+        font-size: 13px;
+    }
+
+    .quiz-card {
+        padding: 25px 18px;
+    }
+
+    .question-text {
+        font-size: 18px;
+    }
+
+    .answer-button {
+        font-size: 13px;
+        padding: 13px 15px;
+    }
+
+    .quiz-result {
+        padding: 35px 20px;
+    }
+
+    .quiz-result h3 {
+        font-size: 24px;
+    }
+
+    .result-score {
+        font-size: 55px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .game-title {
+        font-size: 25px;
+    }
+
+    .game-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .quiz-progress {
+        font-size: 11px;
+    }
+
+    .question-text {
+        font-size: 17px;
+    }
+
+    .quiz-next-button {
+        width: 100%;
+    }
+
+    .back-page-button {
+        width: 100%;
+    }
+
+}
